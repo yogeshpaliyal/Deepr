@@ -15,12 +15,14 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -40,10 +42,12 @@ fun DeeprItemCompact(
     onItemClick: (MenuItem) -> Unit,
     isThumbnailEnable: Boolean,
     modifier: Modifier = Modifier,
+    shape: Shape = MaterialTheme.shapes.medium,
     showOpenCounter: Boolean = true,
 ) {
-    DeeprItemSwipable(account, onItemClick, modifier) {
+    DeeprItemSwipable(account, onItemClick, modifier, shape) {
         Card(
+            shape = shape,
             colors =
                 CardDefaults.cardColors(
                     containerColor = getDeeprItemBackgroundColor(account.isFavourite),
@@ -90,7 +94,7 @@ fun DeeprItemCompact(
                                 text = account.name,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
-                                style = MaterialTheme.typography.titleSmall,
+                                style = MaterialTheme.typography.titleSmallEmphasized,
                                 color = getDeeprItemTextColor(account.isFavourite),
                             )
                         }
@@ -109,9 +113,12 @@ fun DeeprItemCompact(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    IconButton(onClick = {
-                        onItemClick(MenuItem.MoreOptionsBottomSheet(account))
-                    }) {
+                    IconButton(
+                        onClick = {
+                            onItemClick(MenuItem.MoreOptionsBottomSheet(account))
+                        },
+                        shapes = IconButtonDefaults.shapes(),
+                    ) {
                         Icon(
                             imageVector = TablerIcons.DotsVertical,
                             contentDescription = stringResource(R.string.more_options),

@@ -15,6 +15,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.yogeshpaliyal.deepr.GetLinksAndTags
@@ -29,6 +30,7 @@ fun DeeprItemSwipable(
     account: GetLinksAndTags,
     onItemClick: (MenuItem) -> Unit,
     modifier: Modifier = Modifier,
+    shape: Shape = MaterialTheme.shapes.medium,
     content: @Composable () -> Unit,
 ) {
     val dismissState =
@@ -43,7 +45,7 @@ fun DeeprItemSwipable(
         modifier =
             modifier
                 .fillMaxSize()
-                .clip(MaterialTheme.shapes.small),
+                .clip(shape),
         state = dismissState,
         onDismiss = {
             scope.launch {
@@ -73,10 +75,7 @@ fun DeeprItemSwipable(
                             Modifier
                                 .background(
                                     MaterialTheme.colorScheme.secondaryContainer,
-                                ).fillMaxSize()
-                                .clip(
-                                    MaterialTheme.shapes.small,
-                                ),
+                                ).fillMaxSize(),
                         contentAlignment = Alignment.CenterStart,
                     ) {
                         Icon(
@@ -94,10 +93,7 @@ fun DeeprItemSwipable(
                             Modifier
                                 .background(
                                     MaterialTheme.colorScheme.errorContainer,
-                                ).fillMaxSize()
-                                .clip(
-                                    MaterialTheme.shapes.small,
-                                ),
+                                ).fillMaxSize(),
                         contentAlignment = Alignment.CenterEnd,
                     ) {
                         Icon(

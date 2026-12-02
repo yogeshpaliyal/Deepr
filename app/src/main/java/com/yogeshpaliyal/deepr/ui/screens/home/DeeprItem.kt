@@ -23,6 +23,8 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,6 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -122,14 +125,16 @@ fun DeeprItem(
     selectedTag: List<Tags>,
     isThumbnailEnable: Boolean,
     modifier: Modifier = Modifier,
+    shape: Shape = MaterialTheme.shapes.medium,
     showOpenCounter: Boolean = true,
 ) {
     var tagsExpanded by remember { mutableStateOf(false) }
     val selectedTags =
         remember(account.tagsNames) { account.tagsNames?.split(",")?.toMutableList() }
 
-    DeeprItemSwipable(account, onItemClick, modifier) {
+    DeeprItemSwipable(account, onItemClick, modifier, shape) {
         Card(
+            shape = shape,
             colors =
                 CardDefaults.cardColors(
                     containerColor = getDeeprItemBackgroundColor(account.isFavourite),
@@ -174,7 +179,7 @@ fun DeeprItem(
                                 text = account.name,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
-                                style = MaterialTheme.typography.titleSmall,
+                                style = MaterialTheme.typography.titleMediumEmphasized,
                                 color = getDeeprItemTextColor(account.isFavourite),
                             )
                         }
@@ -196,9 +201,18 @@ fun DeeprItem(
                     }
                     Column(horizontalAlignment = Alignment.End) {
                         Row {
-                            IconButton(onClick = {
-                                onItemClick(MenuItem.FavouriteClick(account))
-                            }) {
+                            IconToggleButton(
+                                checked = account.isFavourite == 1L,
+                                onCheckedChange = {
+                                    onItemClick(MenuItem.FavouriteClick(account))
+                                },
+                                shapes = IconButtonDefaults.toggleableShapes(),
+                                colors =
+                                    IconButtonDefaults.iconToggleButtonColors(
+                                        checkedContainerColor = MaterialTheme.colorScheme.primary,
+                                        checkedContentColor = MaterialTheme.colorScheme.onPrimary,
+                                    ),
+                            ) {
                                 Icon(
                                     imageVector =
                                         if (account.isFavourite == 1L) {
@@ -212,18 +226,20 @@ fun DeeprItem(
                                         } else {
                                             stringResource(R.string.add_to_favourites)
                                         },
-                                    tint = getDeeprItemTextColor(account.isFavourite),
-                                    modifier = Modifier.size(28.dp),
+                                    modifier = Modifier.size(24.dp),
                                 )
                             }
 
-                            IconButton(onClick = {
-                                onItemClick(
-                                    MenuItem.MoreOptionsBottomSheet(
-                                        account,
-                                    ),
-                                )
-                            }) {
+                            IconButton(
+                                onClick = {
+                                    onItemClick(
+                                        MenuItem.MoreOptionsBottomSheet(
+                                            account,
+                                        ),
+                                    )
+                                },
+                                shapes = IconButtonDefaults.shapes(),
+                            ) {
                                 Icon(
                                     TablerIcons.DotsVertical,
                                     contentDescription = stringResource(R.string.more_options),
