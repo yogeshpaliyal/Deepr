@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -112,7 +111,7 @@ object ProfileManagementScreen : TopLevelRoute {
                             if (profiles.isNotEmpty()) {
                                 Surface(
                                     color = MaterialTheme.colorScheme.primaryContainer,
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = MaterialTheme.shapes.medium,
                                 ) {
                                     Text(
                                         text = "${profiles.size}",
@@ -144,7 +143,7 @@ object ProfileManagementScreen : TopLevelRoute {
                 item {
                     ElevatedCard(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(20.dp),
+                        shape = MaterialTheme.shapes.extraLarge,
                         colors =
                             CardDefaults.elevatedCardColors(
                                 containerColor = MaterialTheme.colorScheme.surface,
@@ -160,7 +159,7 @@ object ProfileManagementScreen : TopLevelRoute {
                             ) {
                                 Surface(
                                     color = MaterialTheme.colorScheme.primaryContainer,
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = MaterialTheme.shapes.medium,
                                 ) {
                                     Icon(
                                         imageVector = TablerIcons.FolderPlus,
@@ -190,7 +189,7 @@ object ProfileManagementScreen : TopLevelRoute {
                                     modifier = Modifier.weight(1f),
                                     placeholder = { Text(stringResource(R.string.profile_name_hint)) },
                                     singleLine = true,
-                                    shape = RoundedCornerShape(16.dp),
+                                    shape = MaterialTheme.shapes.large,
                                     leadingIcon = {
                                         Icon(
                                             imageVector = TablerIcons.User,
@@ -262,7 +261,7 @@ object ProfileManagementScreen : TopLevelRoute {
                                 CardDefaults.cardColors(
                                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
                                 ),
-                            shape = RoundedCornerShape(16.dp),
+                            shape = MaterialTheme.shapes.large,
                         ) {
                             Row(
                                 modifier =
@@ -320,7 +319,7 @@ object ProfileManagementScreen : TopLevelRoute {
                         // Empty State
                         ElevatedCard(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(24.dp),
+                            shape = MaterialTheme.shapes.extraLarge,
                             colors =
                                 CardDefaults.elevatedCardColors(
                                     containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
@@ -336,7 +335,7 @@ object ProfileManagementScreen : TopLevelRoute {
                             ) {
                                 Surface(
                                     color = MaterialTheme.colorScheme.surfaceVariant,
-                                    shape = RoundedCornerShape(24.dp),
+                                    shape = MaterialTheme.shapes.extraLarge,
                                 ) {
                                     Icon(
                                         imageVector = TablerIcons.User,
@@ -391,7 +390,7 @@ object ProfileManagementScreen : TopLevelRoute {
                     icon = {
                         Surface(
                             color = MaterialTheme.colorScheme.primaryContainer,
-                            shape = RoundedCornerShape(16.dp),
+                            shape = MaterialTheme.shapes.large,
                         ) {
                             Icon(
                                 imageVector = TablerIcons.Edit,
@@ -428,7 +427,7 @@ object ProfileManagementScreen : TopLevelRoute {
                                         )
                                     }
                                 },
-                                shape = RoundedCornerShape(12.dp),
+                                shape = MaterialTheme.shapes.medium,
                                 leadingIcon = {
                                     Icon(
                                         imageVector = TablerIcons.User,
@@ -517,7 +516,7 @@ object ProfileManagementScreen : TopLevelRoute {
                     icon = {
                         Surface(
                             color = MaterialTheme.colorScheme.errorContainer,
-                            shape = RoundedCornerShape(16.dp),
+                            shape = MaterialTheme.shapes.large,
                         ) {
                             Icon(
                                 imageVector = TablerIcons.Trash,
@@ -547,7 +546,7 @@ object ProfileManagementScreen : TopLevelRoute {
                                         CardDefaults.cardColors(
                                             containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.5f),
                                         ),
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = MaterialTheme.shapes.medium,
                                 ) {
                                     Text(
                                         text = stringResource(R.string.cannot_delete_only_profile),
@@ -635,7 +634,7 @@ private fun ProfileItem(
     Card(
         onClick = onProfileClick,
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.large,
         colors =
             CardDefaults.cardColors(
                 containerColor = containerColor,

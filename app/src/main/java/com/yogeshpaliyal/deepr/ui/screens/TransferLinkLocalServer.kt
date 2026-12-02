@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -259,7 +258,7 @@ fun TransferLinkLocalServerScreen(
                                         .fillMaxWidth()
                                         .background(
                                             MaterialTheme.colorScheme.surface,
-                                            RoundedCornerShape(8.dp),
+                                            MaterialTheme.shapes.small,
                                         ).padding(12.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
@@ -322,7 +321,7 @@ fun TransferLinkLocalServerScreen(
                                     Modifier
                                         .background(
                                             Color.White,
-                                            RoundedCornerShape(12.dp),
+                                            MaterialTheme.shapes.medium,
                                         ).padding(16.dp),
                             ) {
                                 QrCodeView(

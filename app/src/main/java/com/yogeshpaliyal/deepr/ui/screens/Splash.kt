@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.ContainedLoadingIndicator
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -16,7 +15,6 @@ import com.yogeshpaliyal.deepr.ui.screens.home.Dashboard2
 import kotlinx.serialization.Serializable
 
 @Serializable
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 object Splash : Screen {
     @Composable
     override fun Content() {

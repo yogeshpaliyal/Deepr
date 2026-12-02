@@ -38,7 +38,8 @@ import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -48,7 +49,6 @@ import androidx.compose.material.icons.rounded.StarBorder
 import androidx.compose.material3.AppBarWithSearch
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -175,7 +175,6 @@ data object Home
 @OptIn(
     ExperimentalMaterial3Api::class,
     ExperimentalHazeMaterialsApi::class,
-    ExperimentalMaterial3ExpressiveApi::class,
 )
 class Dashboard2(
     val mSelectedLink: GetLinksAndTags? = null,
@@ -188,7 +187,13 @@ class Dashboard2(
     @Composable
     override fun Content(windowInsets: WindowInsets) {
         val localSharedText = LocalSharedText.current
-        Surface(shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)) {
+        Surface(
+            shape =
+                MaterialTheme.shapes.extraLarge.copy(
+                    bottomStart = CornerSize(0.dp),
+                    bottomEnd = CornerSize(0.dp),
+                ),
+        ) {
             HomeScreen(
                 windowInsets,
                 mSelectedLink = mSelectedLink,
@@ -210,7 +215,6 @@ data class FilterTagItem(
 @OptIn(
     ExperimentalMaterial3Api::class,
     ExperimentalHazeMaterialsApi::class,
-    ExperimentalMaterial3ExpressiveApi::class,
 )
 @Composable
 fun HomeScreen(
@@ -497,7 +501,7 @@ fun HomeScreen(
                             viewModel.setTagFilter(null)
                         }, label = {
                             Text(stringResource(R.string.all) + " (${totalLinks ?: 0})")
-                        }, modifier = Modifier.animateItem(), shape = RoundedCornerShape(percent = 50))
+                        }, modifier = Modifier.animateItem(), shape = CircleShape)
                     }
                     item {
                         FilterChip(selectedTag.isEmpty() && favouriteFilter == 1, {
@@ -505,13 +509,13 @@ fun HomeScreen(
                             viewModel.setTagFilter(null)
                         }, label = {
                             Text(stringResource(R.string.favourites) + " (${favouriteLinks ?: 0})")
-                        }, modifier = Modifier.animateItem(), shape = RoundedCornerShape(percent = 50))
+                        }, modifier = Modifier.animateItem(), shape = CircleShape)
                     }
 
                     items(finalTagsInfo ?: listOf()) {
                         // Tap shows only this tag, long press adds it to the selected tags.
                         // The overlay handles touch and accessibility; the chip is only visual.
-                        val chipShape = RoundedCornerShape(percent = 50)
+                        val chipShape = CircleShape
                         val chipLabel = it.name + " (${it.count})"
                         Box(modifier = Modifier.animateItem()) {
                             FilterChip(
@@ -601,7 +605,7 @@ fun HomeScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Content(
     listState: ScrollableState,
@@ -1014,7 +1018,7 @@ fun Content(
                                         showMoreSelectedItem = null
                                     },
                                     label = { Text(tag.trim()) },
-                                    shape = RoundedCornerShape(percent = 50),
+                                    shape = CircleShape,
                                 )
                             }
                         }

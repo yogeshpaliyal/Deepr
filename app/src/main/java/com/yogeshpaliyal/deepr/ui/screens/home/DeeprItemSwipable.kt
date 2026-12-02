@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwipeToDismissBox
@@ -44,7 +43,7 @@ fun DeeprItemSwipable(
         modifier =
             modifier
                 .fillMaxSize()
-                .clip(RoundedCornerShape(8.dp)),
+                .clip(MaterialTheme.shapes.small),
         state = dismissState,
         onDismiss = {
             scope.launch {
@@ -76,7 +75,7 @@ fun DeeprItemSwipable(
                                     MaterialTheme.colorScheme.secondaryContainer,
                                 ).fillMaxSize()
                                 .clip(
-                                    RoundedCornerShape(8.dp),
+                                    MaterialTheme.shapes.small,
                                 ),
                         contentAlignment = Alignment.CenterStart,
                     ) {
@@ -97,7 +96,7 @@ fun DeeprItemSwipable(
                                     MaterialTheme.colorScheme.errorContainer,
                                 ).fillMaxSize()
                                 .clip(
-                                    RoundedCornerShape(8.dp),
+                                    MaterialTheme.shapes.small,
                                 ),
                         contentAlignment = Alignment.CenterEnd,
                     ) {
