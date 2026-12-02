@@ -32,7 +32,7 @@ import compose.icons.tablericons.LayoutList
 import compose.icons.tablericons.LayoutRows
 
 private data class ViewTypeOption(
-    @ViewType val type: Int,
+    val type: @ViewType Int,
     val icon: ImageVector,
     val label: Int,
 )

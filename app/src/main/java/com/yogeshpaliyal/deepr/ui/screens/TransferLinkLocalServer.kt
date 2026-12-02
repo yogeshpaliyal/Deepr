@@ -28,7 +28,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -62,6 +61,7 @@ import com.yogeshpaliyal.deepr.server.LocalServerService
 import com.yogeshpaliyal.deepr.server.LocalServerTransferLink
 import com.yogeshpaliyal.deepr.ui.LocalNavigator
 import com.yogeshpaliyal.deepr.ui.Screen
+import com.yogeshpaliyal.deepr.ui.components.DeeprSwitch
 import com.yogeshpaliyal.deepr.util.QRScanner
 import com.yogeshpaliyal.deepr.viewmodel.TransferLinkLocalServerViewModel
 import compose.icons.TablerIcons
@@ -200,7 +200,7 @@ fun TransferLinkLocalServerScreen(
                                 fontWeight = FontWeight.Medium,
                             )
                         }
-                        Switch(
+                        DeeprSwitch(
                             checked = isRunning,
                             onCheckedChange = {
                                 coroutine.launch {

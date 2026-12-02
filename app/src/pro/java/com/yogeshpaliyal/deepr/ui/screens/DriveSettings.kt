@@ -14,11 +14,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.yogeshpaliyal.deepr.gdrive.BackupStatus
 import com.yogeshpaliyal.deepr.gdrive.DriveSyncManager
+import com.yogeshpaliyal.deepr.ui.components.DeeprSwitch
 import com.yogeshpaliyal.deepr.ui.components.SettingsItem
 import com.yogeshpaliyal.deepr.ui.components.SettingsSection
 import com.yogeshpaliyal.deepr.util.formatDateTime
@@ -243,10 +243,7 @@ private fun GoogleDriveBackupItem(
         }
 
         if (isBackingUp) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(24.dp),
-                strokeWidth = 2.dp,
-            )
+            LoadingIndicator(modifier = Modifier.size(32.dp))
         } else {
             Icon(imageVector = TablerIcons.ChevronRight, contentDescription = "Go")
         }
@@ -293,10 +290,7 @@ private fun GoogleDriveRestoreItem(
         }
 
         if (isRestoring) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(24.dp),
-                strokeWidth = 2.dp,
-            )
+            LoadingIndicator(modifier = Modifier.size(32.dp))
         } else {
             Icon(imageVector = TablerIcons.ChevronRight, contentDescription = "Go")
         }
@@ -390,7 +384,7 @@ private fun GoogleDriveAutoBackupItem(
             )
         }
 
-        Switch(
+        DeeprSwitch(
             checked = isEnabled,
             onCheckedChange = onToggle,
         )

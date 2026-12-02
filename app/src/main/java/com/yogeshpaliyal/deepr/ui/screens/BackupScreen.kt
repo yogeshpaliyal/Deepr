@@ -18,7 +18,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -35,6 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.yogeshpaliyal.deepr.R
 import com.yogeshpaliyal.deepr.ui.LocalNavigator
 import com.yogeshpaliyal.deepr.ui.Screen
+import com.yogeshpaliyal.deepr.ui.components.DeeprSwitch
 import com.yogeshpaliyal.deepr.ui.components.ServerStatusBar
 import com.yogeshpaliyal.deepr.ui.components.SettingsItem
 import com.yogeshpaliyal.deepr.ui.components.SettingsSection
@@ -227,7 +227,7 @@ fun BackupScreenContent(
                         viewModel.setSyncEnabled(!syncEnabled)
                     },
                     trailing = {
-                        Switch(
+                        DeeprSwitch(
                             checked = syncEnabled,
                             onCheckedChange = { viewModel.setSyncEnabled(it) },
                         )
@@ -296,7 +296,7 @@ fun BackupScreenContent(
                         viewModel.setAutoBackupEnabled(!autoBackupEnabled)
                     },
                     trailing = {
-                        Switch(
+                        DeeprSwitch(
                             checked = autoBackupEnabled,
                             onCheckedChange = { viewModel.setAutoBackupEnabled(it) },
                         )
