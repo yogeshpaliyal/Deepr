@@ -224,6 +224,9 @@
     <string name="ip_address">IP address</string>
     <string name="server_url">Server URL</string>
     <string name="copy">Copy</string>
+    <string name="action_open">Open</string>
+    <string name="action_share">Share</string>
+    <string name="action_qr_code">QR code</string>
     <string name="copied_to_clipboard">Copied to clipboard</string>
     <string name="scan_qr_code">Scan QR code</string>
     <string name="scan_qr_code_description">Scan from another device on the same Wi-Fi</string>

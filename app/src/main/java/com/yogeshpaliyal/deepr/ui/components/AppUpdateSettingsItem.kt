@@ -11,8 +11,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -55,7 +55,7 @@ fun AppUpdateSettingsItem(
         modifier = modifier,
         trailing =
             if (state == AppUpdateUiState.Checking) {
-                { CircularProgressIndicator(modifier = Modifier.size(24.dp)) }
+                { LoadingIndicator(modifier = Modifier.size(32.dp)) }
             } else {
                 null
             },
@@ -144,12 +144,12 @@ internal fun AppUpdateDialogs(
                 text = {
                     val progress = state.progress
                     if (progress != null) {
-                        LinearProgressIndicator(
+                        LinearWavyProgressIndicator(
                             progress = { progress },
                             modifier = Modifier.fillMaxWidth(),
                         )
                     } else {
-                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                        LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth())
                     }
                 },
                 confirmButton = {},

@@ -17,11 +17,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -47,6 +48,7 @@ import com.yogeshpaliyal.deepr.R
 import com.yogeshpaliyal.deepr.ui.LocalNavigator
 import com.yogeshpaliyal.deepr.ui.TopLevelRoute
 import com.yogeshpaliyal.deepr.ui.components.AppUpdateSettingsItem
+import com.yogeshpaliyal.deepr.ui.components.DeeprSwitch
 import com.yogeshpaliyal.deepr.ui.components.LanguageSelectionDialog
 import com.yogeshpaliyal.deepr.ui.components.LinkActionSelectionDialog
 import com.yogeshpaliyal.deepr.ui.components.ProfileSelectionDialog
@@ -128,15 +130,24 @@ fun SettingsScreen(
     val silentSaveProfileId by viewModel.silentSaveProfileId.collectAsStateWithLifecycle()
     var showSilentSaveProfileDialog by remember { mutableStateOf(false) }
 
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+
     Scaffold(
         contentWindowInsets = windowInsets,
-        modifier = modifier.fillMaxSize(),
+        modifier =
+            modifier
+                .fillMaxSize()
+                .nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             Column {
-                TopAppBar(
+                LargeFlexibleTopAppBar(
                     title = {
                         Text(stringResource(R.string.settings))
                     },
+                    subtitle = {
+                        Text(stringResource(R.string.app_version, BuildConfig.VERSION_NAME))
+                    },
+                    scrollBehavior = scrollBehavior,
                     navigationIcon = {
                         val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
@@ -238,7 +249,7 @@ fun SettingsScreen(
                         viewModel.setIsThumbnailEnable(!isThumbnailEnable)
                     },
                     trailing = {
-                        Switch(
+                        DeeprSwitch(
                             checked = isThumbnailEnable,
                             onCheckedChange = { viewModel.setIsThumbnailEnable(it) },
                         )
@@ -253,7 +264,7 @@ fun SettingsScreen(
                         viewModel.setShowOpenCounter(!showOpenCounter)
                     },
                     trailing = {
-                        Switch(
+                        DeeprSwitch(
                             checked = showOpenCounter,
                             onCheckedChange = { viewModel.setShowOpenCounter(it) },
                         )
@@ -275,7 +286,7 @@ fun SettingsScreen(
                         viewModel.setDefaultPageFavourites(!defaultPageFavourites)
                     },
                     trailing = {
-                        Switch(
+                        DeeprSwitch(
                             checked = defaultPageFavourites,
                             onCheckedChange = { viewModel.setDefaultPageFavourites(it) },
                         )
@@ -315,7 +326,7 @@ fun SettingsScreen(
                         viewModel.setUseLinkBasedIcons(!useLinkBasedIcons)
                     },
                     trailing = {
-                        Switch(
+                        DeeprSwitch(
                             checked = useLinkBasedIcons,
                             onCheckedChange = { viewModel.setUseLinkBasedIcons(it) },
                         )
@@ -330,7 +341,7 @@ fun SettingsScreen(
                         viewModel.setClipboardLinkDetectionEnabled(!clipboardLinkDetectionEnabled)
                     },
                     trailing = {
-                        Switch(
+                        DeeprSwitch(
                             checked = clipboardLinkDetectionEnabled,
                             onCheckedChange = { viewModel.setClipboardLinkDetectionEnabled(it) },
                         )
@@ -377,7 +388,7 @@ fun SettingsScreen(
                         }
                     },
                     trailing = {
-                        Switch(
+                        DeeprSwitch(
                             checked = appLockEnabled,
                             onCheckedChange = { enabled ->
                                 if (!enabled || keyguardManager?.isDeviceSecure == true) {

@@ -24,7 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -370,7 +370,7 @@ fun AddLinkScreen(
                                 }
                             },
                             singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
+                            shape = MaterialTheme.shapes.medium,
                         )
 
                         FilledTonalButton(
@@ -437,7 +437,7 @@ fun AddLinkScreen(
                                     Modifier
                                         .fillMaxWidth()
                                         .aspectRatio(1.91f)
-                                        .clip(RoundedCornerShape(12.dp))
+                                        .clip(MaterialTheme.shapes.medium)
                                         .background(MaterialTheme.colorScheme.surfaceVariant),
                                 placeholder = null,
                                 error = null,
@@ -465,7 +465,7 @@ fun AddLinkScreen(
                                         }
                                     },
                                 singleLine = true,
-                                shape = RoundedCornerShape(12.dp),
+                                shape = MaterialTheme.shapes.medium,
                             )
 
                             TextButton(
@@ -524,7 +524,7 @@ fun AddLinkScreen(
                                     }
                                 },
                             singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
+                            shape = MaterialTheme.shapes.medium,
                         )
 
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -561,7 +561,7 @@ fun AddLinkScreen(
                                     },
                                 minLines = 2,
                                 maxLines = 4,
-                                shape = RoundedCornerShape(12.dp),
+                                shape = MaterialTheme.shapes.medium,
                             )
                         }
                     }
@@ -615,7 +615,7 @@ fun AddLinkScreen(
                                         .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true),
                                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = profileExpanded) },
                                 colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = MaterialTheme.shapes.medium,
                             )
 
                             ExposedDropdownMenu(
@@ -750,7 +750,7 @@ fun AddLinkScreen(
                                 },
                                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
                                 colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = MaterialTheme.shapes.medium,
                             )
 
                             ExposedDropdownMenu(
@@ -830,7 +830,7 @@ fun AddLinkScreen(
                                                     )
                                                 }
                                             },
-                                            shape = RoundedCornerShape(percent = 50),
+                                            shape = CircleShape,
                                         )
                                     }
                                 }
@@ -855,7 +855,7 @@ fun AddLinkScreen(
                                 }
                             },
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = MaterialTheme.shapes.medium,
                         ) {
                             Text(
                                 stringResource(R.string.save),
@@ -872,7 +872,7 @@ fun AddLinkScreen(
                                 }
                             },
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = MaterialTheme.shapes.medium,
                         ) {
                             Text(
                                 stringResource(R.string.save),
@@ -893,7 +893,7 @@ fun AddLinkScreen(
                                         isError = true
                                     }
                                 },
-                                shape = RoundedCornerShape(12.dp),
+                                shape = MaterialTheme.shapes.medium,
                             ) {
                                 Text(
                                     stringResource(R.string.save_and_execute),
@@ -906,7 +906,7 @@ fun AddLinkScreen(
                                 onClick = {
                                     isError = !openDeeplink(context, deeprInfo.link)
                                 },
-                                shape = RoundedCornerShape(12.dp),
+                                shape = MaterialTheme.shapes.medium,
                             ) {
                                 Text(
                                     stringResource(R.string.execute),
@@ -965,7 +965,7 @@ fun AddLinkScreen(
                         singleLine = true,
                         isError = profileCreationError != null,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = MaterialTheme.shapes.medium,
                     )
                     profileCreationError?.let { errorMessage ->
                         Text(

@@ -10,13 +10,19 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.BottomAppBarDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -35,6 +41,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.IntOffset
 import androidx.core.content.getSystemService
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -329,6 +336,8 @@ fun Dashboard(
                         }
                     },
                 ) { contentPadding ->
+                    val spatialSpec = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
+                    val effectsSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
                     NavDisplay(
                         backStack = backStack.backStack,
                         entryDecorators =
@@ -341,6 +350,14 @@ fun Dashboard(
                             ),
                         onBack = {
                             backStack.removeLast()
+                        },
+                        transitionSpec = {
+                            (slideInHorizontally(spatialSpec) { it / 8 } + fadeIn(effectsSpec)) togetherWith
+                                (slideOutHorizontally(spatialSpec) { -it / 8 } + fadeOut(effectsSpec))
+                        },
+                        popTransitionSpec = {
+                            (slideInHorizontally(spatialSpec) { -it / 8 } + fadeIn(effectsSpec)) togetherWith
+                                (slideOutHorizontally(spatialSpec) { it / 8 } + fadeOut(effectsSpec))
                         },
                         entryProvider = {
                             NavEntry(it) { entryItem ->

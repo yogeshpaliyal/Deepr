@@ -38,7 +38,8 @@ import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -48,16 +49,19 @@ import androidx.compose.material.icons.rounded.StarBorder
 import androidx.compose.material3.AppBarWithSearch
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumExtendedFloatingActionButton
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Scaffold
@@ -76,6 +80,7 @@ import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberSearchBarState
 import androidx.compose.material3.rememberTooltipState
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -106,6 +111,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -141,6 +147,7 @@ import com.yogeshpaliyal.deepr.ui.screens.home.MenuItem.Share
 import com.yogeshpaliyal.deepr.ui.screens.home.MenuItem.Shortcut
 import com.yogeshpaliyal.deepr.ui.screens.home.MenuItem.ShowQrCode
 import com.yogeshpaliyal.deepr.ui.screens.home.MenuItem.ViewNote
+import com.yogeshpaliyal.deepr.ui.theme.groupedItemShape
 import com.yogeshpaliyal.deepr.util.isValidDeeplink
 import com.yogeshpaliyal.deepr.util.normalizeLink
 import com.yogeshpaliyal.deepr.util.openDeeplink
@@ -169,13 +176,13 @@ import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinActivityViewModel
+import compose.icons.tablericons.Copy as CopyIcon
 
 data object Home
 
 @OptIn(
     ExperimentalMaterial3Api::class,
     ExperimentalHazeMaterialsApi::class,
-    ExperimentalMaterial3ExpressiveApi::class,
 )
 class Dashboard2(
     val mSelectedLink: GetLinksAndTags? = null,
@@ -188,7 +195,13 @@ class Dashboard2(
     @Composable
     override fun Content(windowInsets: WindowInsets) {
         val localSharedText = LocalSharedText.current
-        Surface(shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)) {
+        Surface(
+            shape =
+                MaterialTheme.shapes.extraLarge.copy(
+                    bottomStart = CornerSize(0.dp),
+                    bottomEnd = CornerSize(0.dp),
+                ),
+        ) {
             HomeScreen(
                 windowInsets,
                 mSelectedLink = mSelectedLink,
@@ -210,7 +223,6 @@ data class FilterTagItem(
 @OptIn(
     ExperimentalMaterial3Api::class,
     ExperimentalHazeMaterialsApi::class,
-    ExperimentalMaterial3ExpressiveApi::class,
 )
 @Composable
 fun HomeScreen(
@@ -497,7 +509,7 @@ fun HomeScreen(
                             viewModel.setTagFilter(null)
                         }, label = {
                             Text(stringResource(R.string.all) + " (${totalLinks ?: 0})")
-                        }, modifier = Modifier.animateItem(), shape = RoundedCornerShape(percent = 50))
+                        }, modifier = Modifier.animateItem(), shape = CircleShape)
                     }
                     item {
                         FilterChip(selectedTag.isEmpty() && favouriteFilter == 1, {
@@ -505,13 +517,13 @@ fun HomeScreen(
                             viewModel.setTagFilter(null)
                         }, label = {
                             Text(stringResource(R.string.favourites) + " (${favouriteLinks ?: 0})")
-                        }, modifier = Modifier.animateItem(), shape = RoundedCornerShape(percent = 50))
+                        }, modifier = Modifier.animateItem(), shape = CircleShape)
                     }
 
                     items(finalTagsInfo ?: listOf()) {
                         // Tap shows only this tag, long press adds it to the selected tags.
                         // The overlay handles touch and accessibility; the chip is only visual.
-                        val chipShape = RoundedCornerShape(percent = 50)
+                        val chipShape = CircleShape
                         val chipLabel = it.name + " (${it.count})"
                         Box(modifier = Modifier.animateItem()) {
                             FilterChip(
@@ -547,7 +559,7 @@ fun HomeScreen(
             }
         },
         floatingActionButton = {
-            ExtendedFloatingActionButton(
+            MediumExtendedFloatingActionButton(
                 icon = {
                     Icon(
                         TablerIcons.Plus,
@@ -601,7 +613,7 @@ fun HomeScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Content(
     listState: ScrollableState,
@@ -829,27 +841,60 @@ fun Content(
 
             LazyColumn {
                 item {
-                    ListItem(
-                        headlineContent = {
-                            Column {
-                                Text(
-                                    text = account.name,
-                                )
-                                Text(
-                                    text = account.link,
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
-                            }
-                        },
+                    Column(
                         modifier =
                             Modifier
-                                .padding(4.dp)
                                 .fillMaxWidth()
-                                .clickable {
-                                    onItemClick(Click(account))
-                                },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    )
+                                .padding(horizontal = 24.dp, vertical = 4.dp),
+                    ) {
+                        if (account.name.isNotEmpty()) {
+                            Text(
+                                text = account.name,
+                                style = MaterialTheme.typography.titleLargeEmphasized,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                        Text(
+                            text = account.link,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+
+                item {
+                    Row(
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 16.dp),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                    ) {
+                        SheetActionButton(
+                            label = stringResource(R.string.action_open),
+                            icon = TablerIcons.ExternalLink,
+                            primary = true,
+                            onClick = { onItemClick(Click(account)) },
+                        )
+                        SheetActionButton(
+                            label = stringResource(R.string.copy),
+                            icon = TablerIcons.CopyIcon,
+                            onClick = { onItemClick(Copy(account)) },
+                        )
+                        SheetActionButton(
+                            label = stringResource(R.string.action_share),
+                            icon = TablerIcons.Share,
+                            onClick = { onItemClick(Share(account)) },
+                        )
+                        SheetActionButton(
+                            label = stringResource(R.string.action_qr_code),
+                            icon = TablerIcons.Qrcode,
+                            onClick = { onItemClick(ShowQrCode(account)) },
+                        )
+                    }
                 }
 
                 if (account.thumbnail.isNotEmpty() && isThumbnailEnable) {
@@ -907,30 +952,10 @@ fun Content(
 
                 item {
                     MenuListItem(
-                        text = stringResource(R.string.show_qr_code),
-                        icon = TablerIcons.Qrcode,
-                        onClick = {
-                            onItemClick(ShowQrCode(account))
-                        },
-                    )
-                }
-
-                item {
-                    MenuListItem(
                         text = stringResource(R.string.open_with),
                         icon = TablerIcons.ExternalLink,
                         onClick = {
                             onItemClick(MenuItem.OpenWith(account))
-                        },
-                    )
-                }
-
-                item {
-                    MenuListItem(
-                        text = stringResource(R.string.share_link),
-                        icon = TablerIcons.Share,
-                        onClick = {
-                            onItemClick(Share(account))
                         },
                     )
                 }
@@ -1014,7 +1039,7 @@ fun Content(
                                         showMoreSelectedItem = null
                                     },
                                     label = { Text(tag.trim()) },
-                                    shape = RoundedCornerShape(percent = 50),
+                                    shape = CircleShape,
                                 )
                             }
                         }
@@ -1041,6 +1066,43 @@ fun Content(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun SheetActionButton(
+    label: String,
+    icon: ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    primary: Boolean = false,
+) {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (primary) {
+            FilledIconButton(
+                onClick = onClick,
+                shapes = IconButtonDefaults.shapes(),
+                modifier = Modifier.size(64.dp),
+            ) {
+                Icon(icon, contentDescription = label, modifier = Modifier.size(28.dp))
+            }
+        } else {
+            FilledTonalIconButton(
+                onClick = onClick,
+                shapes = IconButtonDefaults.shapes(),
+                modifier = Modifier.size(64.dp),
+            ) {
+                Icon(icon, contentDescription = label, modifier = Modifier.size(28.dp))
+            }
+        }
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLargeEmphasized,
+        )
     }
 }
 
@@ -1156,18 +1218,25 @@ fun DeeprList(
                             )
                     }
 
-                Icon(
-                    icon,
-                    contentDescription = stringResource(titleRes),
+                Box(
                     modifier =
                         Modifier
-                            .size(80.dp)
-                            .padding(bottom = 16.dp),
-                    tint = MaterialTheme.colorScheme.primary,
-                )
+                            .size(112.dp)
+                            .clip(MaterialShapes.Cookie9Sided.toShape())
+                            .background(MaterialTheme.colorScheme.primaryContainer),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        icon,
+                        contentDescription = stringResource(titleRes),
+                        modifier = Modifier.size(48.dp),
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    )
+                }
+                Spacer(modifier = Modifier.height(24.dp))
                 Text(
                     text = stringResource(titleRes),
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.headlineSmallEmphasized,
                     textAlign = TextAlign.Center,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
@@ -1195,7 +1264,7 @@ fun DeeprList(
                     state = listState as? LazyListState ?: rememberLazyListState(),
                     modifier = modifier,
                     contentPadding = contentPaddingValues,
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
                     items(
                         count = accounts.size,
@@ -1205,6 +1274,7 @@ fun DeeprList(
 
                         DeeprItem(
                             modifier = Modifier.animateItem(),
+                            shape = groupedItemShape(index, accounts.size),
                             account = account,
                             selectedTag = selectedTag,
                             onItemClick = onItemClick,
@@ -1249,7 +1319,7 @@ fun DeeprList(
                     state = listState as? LazyListState ?: rememberLazyListState(),
                     modifier = modifier,
                     contentPadding = contentPaddingValues,
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
                     items(
                         count = accounts.size,
@@ -1259,6 +1329,7 @@ fun DeeprList(
 
                         DeeprItemCompact(
                             modifier = Modifier.animateItem(),
+                            shape = groupedItemShape(index, accounts.size),
                             account = account,
                             onItemClick = onItemClick,
                             isThumbnailEnable = isThumbnailEnable,

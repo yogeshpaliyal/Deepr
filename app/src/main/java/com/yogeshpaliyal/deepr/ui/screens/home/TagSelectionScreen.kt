@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -133,7 +132,7 @@ object TagSelectionScreen : TopLevelRoute {
                                 if (tagsWithCount.isNotEmpty()) {
                                     Surface(
                                         color = MaterialTheme.colorScheme.primaryContainer,
-                                        shape = RoundedCornerShape(12.dp),
+                                        shape = MaterialTheme.shapes.medium,
                                     ) {
                                         Text(
                                             text = "${tagsWithCount.size}",
@@ -220,7 +219,7 @@ object TagSelectionScreen : TopLevelRoute {
                             modifier = Modifier.fillMaxWidth(),
                             placeholder = { Text(stringResource(R.string.search)) },
                             singleLine = true,
-                            shape = RoundedCornerShape(16.dp),
+                            shape = MaterialTheme.shapes.large,
                             leadingIcon = {
                                 Icon(
                                     imageVector = TablerIcons.Search,
@@ -257,7 +256,7 @@ object TagSelectionScreen : TopLevelRoute {
                             ) {
                                 Surface(
                                     color = MaterialTheme.colorScheme.primaryContainer,
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = MaterialTheme.shapes.medium,
                                 ) {
                                     Icon(
                                         imageVector = TablerIcons.Plus,
@@ -287,7 +286,7 @@ object TagSelectionScreen : TopLevelRoute {
                                     modifier = Modifier.weight(1f),
                                     placeholder = { Text(stringResource(R.string.tag_name)) },
                                     singleLine = true,
-                                    shape = RoundedCornerShape(16.dp),
+                                    shape = MaterialTheme.shapes.large,
                                     leadingIcon = {
                                         Icon(
                                             imageVector = TablerIcons.Hash,
@@ -364,7 +363,7 @@ object TagSelectionScreen : TopLevelRoute {
                                 CardDefaults.cardColors(
                                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
                                 ),
-                            shape = RoundedCornerShape(16.dp),
+                            shape = MaterialTheme.shapes.large,
                         ) {
                             Row(
                                 modifier =
@@ -450,7 +449,7 @@ object TagSelectionScreen : TopLevelRoute {
                         ) {
                             Surface(
                                 color = MaterialTheme.colorScheme.surfaceVariant,
-                                shape = RoundedCornerShape(24.dp),
+                                shape = MaterialTheme.shapes.extraLarge,
                             ) {
                                 Icon(
                                     imageVector = TablerIcons.Tag,
@@ -492,7 +491,7 @@ object TagSelectionScreen : TopLevelRoute {
                         ) {
                             Surface(
                                 color = MaterialTheme.colorScheme.surfaceVariant,
-                                shape = RoundedCornerShape(24.dp),
+                                shape = MaterialTheme.shapes.extraLarge,
                             ) {
                                 Icon(
                                     imageVector = TablerIcons.Search,
@@ -546,7 +545,7 @@ object TagSelectionScreen : TopLevelRoute {
                     icon = {
                         Surface(
                             color = MaterialTheme.colorScheme.primaryContainer,
-                            shape = RoundedCornerShape(16.dp),
+                            shape = MaterialTheme.shapes.large,
                         ) {
                             Icon(
                                 imageVector = TablerIcons.Edit,
@@ -582,7 +581,7 @@ object TagSelectionScreen : TopLevelRoute {
                                         )
                                     }
                                 },
-                                shape = RoundedCornerShape(12.dp),
+                                shape = MaterialTheme.shapes.medium,
                                 leadingIcon = {
                                     Icon(
                                         imageVector = TablerIcons.Hash,
@@ -666,7 +665,7 @@ object TagSelectionScreen : TopLevelRoute {
                     icon = {
                         Surface(
                             color = MaterialTheme.colorScheme.errorContainer,
-                            shape = RoundedCornerShape(16.dp),
+                            shape = MaterialTheme.shapes.large,
                         ) {
                             Icon(
                                 imageVector = TablerIcons.Trash,
@@ -703,7 +702,7 @@ object TagSelectionScreen : TopLevelRoute {
                                                     alpha = 0.5f,
                                                 ),
                                         ),
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = MaterialTheme.shapes.medium,
                                 ) {
                                     Row(
                                         modifier = Modifier.padding(12.dp),
@@ -797,7 +796,7 @@ private fun TagItem(
     Card(
         onClick = onTagClick,
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.large,
         colors =
             CardDefaults.cardColors(
                 containerColor = containerColor,
@@ -847,7 +846,7 @@ private fun TagItem(
                             } else {
                                 MaterialTheme.colorScheme.surfaceVariant
                             },
-                        shape = RoundedCornerShape(6.dp),
+                        shape = MaterialTheme.shapes.extraSmall,
                     ) {
                         Text(
                             text = pluralStringResource(R.plurals.link_count, tag.linkCount.toInt(), tag.linkCount.toInt()),

@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -30,7 +29,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -65,6 +63,7 @@ import com.yogeshpaliyal.deepr.R
 import com.yogeshpaliyal.deepr.server.LocalServerService
 import com.yogeshpaliyal.deepr.ui.LocalNavigator
 import com.yogeshpaliyal.deepr.ui.Screen
+import com.yogeshpaliyal.deepr.ui.components.DeeprSwitch
 import com.yogeshpaliyal.deepr.viewmodel.LocalServerViewModel
 import compose.icons.TablerIcons
 import compose.icons.tablericons.ArrowLeft
@@ -230,7 +229,7 @@ fun LocalNetworkServerScreen(
                                     Modifier
                                         .background(
                                             Color.White,
-                                            RoundedCornerShape(12.dp),
+                                            MaterialTheme.shapes.medium,
                                         ).padding(16.dp),
                             ) {
                                 QrCodeView(
@@ -325,7 +324,7 @@ fun LocalNetworkServerScreen(
                                 .fillMaxWidth()
                                 .background(
                                     MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.5f),
-                                    RoundedCornerShape(12.dp),
+                                    MaterialTheme.shapes.medium,
                                 ).padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
@@ -518,7 +517,7 @@ private fun ServerSwitch(
                     fontWeight = if (isRunning) FontWeight.Medium else FontWeight.Normal,
                 )
             }
-            Switch(
+            DeeprSwitch(
                 checked = isRunning,
                 onCheckedChange = {
                     hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -655,7 +654,7 @@ private fun ApiEndpointItem(
                             "POST" -> MaterialTheme.colorScheme.tertiaryContainer
                             else -> MaterialTheme.colorScheme.secondaryContainer
                         },
-                        RoundedCornerShape(6.dp),
+                        MaterialTheme.shapes.extraSmall,
                     ).padding(horizontal = 8.dp, vertical = 4.dp)
                     .width(45.dp),
             textAlign = TextAlign.Center,
