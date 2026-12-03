@@ -151,8 +151,17 @@ class AddLinkFormState(
     private companion object {
         fun parseTags(link: GetLinksAndTags): List<Tags> {
             if (link.id == 0L) return emptyList()
-            val ids = link.tagsIds?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
-            val names = link.tagsNames?.split(",")?.map { it.trim() }.orEmpty()
+            val ids =
+                link.tagsIds
+                    ?.split(",")
+                    ?.map { it.trim() }
+                    ?.filter { it.isNotEmpty() }
+                    .orEmpty()
+            val names =
+                link.tagsNames
+                    ?.split(",")
+                    ?.map { it.trim() }
+                    .orEmpty()
             return ids.mapIndexedNotNull { index, id ->
                 id.toLongOrNull()?.let { Tags(it, names.getOrNull(index) ?: "") }
             }
