@@ -26,7 +26,6 @@ LINKS = [
     ("https://kotlinlang.org/docs/coroutines-overview.html", "Kotlin coroutines"),
     ("https://f-droid.org/packages/com.yogeshpaliyal.deepr/", "Deepr on F-Droid"),
     ("https://www.youtube.com/watch?v=jfKfPfyJRdk", "lofi hip hop radio"),
-    ("https://news.ycombinator.com", "Hacker News"),
 ]
 
 
@@ -89,6 +88,7 @@ def tap(text=None, desc=None, contains=False, wait=2.0, required=False):
 
 
 def shot(name):
+    demo_mode()
     time.sleep(1.5)
     dump(name)
     with open(os.path.join(OUT, f"{name}.png"), "wb") as f:
@@ -128,6 +128,9 @@ def main():
 
     # First launch so the app sets up its database and default profile.
     launch()
+    # Turn on link previews so the list shows each page's image.
+    if tap(text="Settings"):
+        tap(text="Show link previews")
     sh(f"am force-stop {PKG}")
 
     for url, title in LINKS:
@@ -140,6 +143,9 @@ def main():
 
     launch()
     time.sleep(4)
+    # Mark a couple of links as favourites.
+    tap(desc="Add to favourites", wait=1)
+    tap(desc="Add to favourites", wait=1)
     shot("01-home")
 
     if tap(desc="Add link"):
