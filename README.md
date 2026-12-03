@@ -1,6 +1,6 @@
 <p align="center">
     <a href="https://github.com/yogeshpaliyal/Deepr" target="_blank" rel="noopener noreferrer">
-        <img width="100" src="./app_logo.png" alt="Deepr logo" />
+        <img width="100" src="./docs/logo.png" alt="Deepr logo" />
     </a>
 </p>
 
@@ -30,12 +30,14 @@
 Deepr is a native Android app for storing, organizing and testing links. Save any URL or app deep link, tag it, find it again with search and sort, and open it in one tap. It is built with Jetpack Compose and Material 3 Expressive and has no tracking in the open source builds.
 
 <p align="center">
-  <img width="15%" src="./docs/screenshots/home.png" alt="Home" />
-  <img width="15%" src="./docs/screenshots/grid.png" alt="Grid with link previews" />
-  <img width="15%" src="./docs/screenshots/add-menu.png" alt="Add link menu" />
-  <img width="15%" src="./docs/screenshots/add-link.png" alt="New link" />
-  <img width="15%" src="./docs/screenshots/settings.png" alt="Settings" />
-  <img width="15%" src="./docs/screenshots/home-dark.png" alt="Dark theme" />
+  <img width="32%" src="./docs/showcase/home.png" alt="Every link, one tap away" />
+  <img width="32%" src="./docs/showcase/grid.png" alt="Rich link previews" />
+  <img width="32%" src="./docs/showcase/add-menu.png" alt="Add links your way" />
+</p>
+<p align="center">
+  <img width="32%" src="./docs/showcase/add-link.png" alt="Names, notes and tags" />
+  <img width="32%" src="./docs/showcase/settings.png" alt="Backups and themes" />
+  <img width="32%" src="./docs/showcase/home-dark.png" alt="Made for the dark too" />
 </p>
 
 ## Quick start
