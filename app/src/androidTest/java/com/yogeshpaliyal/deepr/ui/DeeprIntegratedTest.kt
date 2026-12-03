@@ -64,10 +64,9 @@ class DeeprIntegratedTest {
             .onNodeWithText(getString(R.string.enter_link_name))
             .performTextInput("Test Link")
 
-        // Click save button
+        // Click save button (pinned to the bottom, so no scrolling needed)
         composeTestRule
             .onNodeWithText(getString(R.string.save))
-            .performScrollTo()
             .performClick()
 
         // Wait for the link to be saved
@@ -110,7 +109,6 @@ class DeeprIntegratedTest {
         // Save changes
         composeTestRule
             .onNodeWithText(getString(R.string.save))
-            .performScrollTo()
             .performClick()
 
         // Wait for changes to be saved
@@ -260,7 +258,6 @@ class DeeprIntegratedTest {
         // Save
         composeTestRule
             .onNodeWithText(getString(R.string.save))
-            .performScrollTo()
             .performClick()
 
         composeTestRule.waitForIdle()
@@ -318,7 +315,6 @@ class DeeprIntegratedTest {
         // Save
         composeTestRule
             .onNodeWithText(getString(R.string.save))
-            .performScrollTo()
             .performClick()
 
         composeTestRule.waitForIdle()
