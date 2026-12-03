@@ -89,7 +89,7 @@ fun AboutUsScreen(modifier: Modifier = Modifier) {
         ) {
             Spacer(modifier = Modifier.height(32.dp))
             Image(
-                painter = painterResource(id = R.mipmap.ic_launcher_foreground),
+                painter = painterResource(id = R.drawable.app_logo),
                 contentDescription = stringResource(R.string.app_logo),
                 modifier =
                     Modifier
