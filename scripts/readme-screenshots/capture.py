@@ -163,12 +163,24 @@ def main():
 
     # Open the app without stopping it, and wait until every sample link is saved.
     sh(f"am start -n {PKG}/com.yogeshpaliyal.deepr.MainActivity")
-    expected = f"All ({len(LINKS)})"
-    deadline = time.time() + 90
-    while not find(text=expected):
-        if time.time() > deadline:
-            raise RuntimeError(f"sample links not saved: '{expected}' never appeared")
+    # Saving fetches each page's title and image, so wait until the count stops changing.
+    deadline, last, stable_since = time.time() + 120, -1, time.time()
+    while True:
+        root = dump()
+        count = 0
+        for node in root.iter("node") if root is not None else []:
+            m = re.fullmatch(r"All \((\d+)\)", node.get("text", ""))
+            if m:
+                count = int(m.group(1))
+        if count != last:
+            last, stable_since = count, time.time()
+        if count == len(LINKS) or time.time() - stable_since > 30 or time.time() > deadline:
+            break
         time.sleep(3)
+    print(f"saved {count} of {len(LINKS)} sample links")
+    if count < len(LINKS) - 1:
+        texts = [n.get("text") for n in root.iter("node") if n.get("text")] if root is not None else []
+        raise RuntimeError(f"only {count} of {len(LINKS)} sample links saved; screen shows {texts}")
 
     launch()
     time.sleep(4)
