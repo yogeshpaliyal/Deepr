@@ -62,7 +62,6 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MediumExtendedFloatingActionButton
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Scaffold
@@ -84,7 +83,6 @@ import androidx.compose.material3.rememberTooltipState
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -161,7 +159,6 @@ import compose.icons.tablericons.ExternalLink
 import compose.icons.tablericons.Home
 import compose.icons.tablericons.Link
 import compose.icons.tablericons.Note
-import compose.icons.tablericons.Plus
 import compose.icons.tablericons.Qrcode
 import compose.icons.tablericons.Refresh
 import compose.icons.tablericons.Search
@@ -260,19 +257,6 @@ fun HomeScreen(
     var finalTagsInfo by remember { mutableStateOf<List<FilterTagItem>?>(listOf()) }
     val listState =
         if (currentViewType == ViewType.GRID) rememberLazyStaggeredGridState() else rememberLazyListState()
-    val isExpanded by remember(listState) {
-        // Example: expanded only when at the very top of the list
-        derivedStateOf {
-            if (listState is LazyStaggeredGridState) {
-                listState.firstVisibleItemIndex == 0
-            } else if (listState is LazyListState) {
-                listState.firstVisibleItemIndex == 0
-            } else {
-                true
-            }
-        }
-    }
-
     BackHandler(enabled = selectedTag.isNotEmpty() || searchBarState.currentValue == SearchBarValue.Expanded) {
         hapticFeedback.performHapticFeedback(HapticFeedbackType.VirtualKey)
         if (searchBarState.currentValue == SearchBarValue.Expanded) {
@@ -561,19 +545,13 @@ fun HomeScreen(
             }
         },
         floatingActionButton = {
-            MediumExtendedFloatingActionButton(
-                icon = {
-                    Icon(
-                        TablerIcons.Plus,
-                        contentDescription = stringResource(R.string.add_link),
+            AddLinkFabMenu(
+                onAddLink = { link ->
+                    localNavigator.add(
+                        AddLinkScreen(
+                            createDeeprObject(link = link.orEmpty(), profileId = currentProfile?.id ?: 1L),
+                        ),
                     )
-                },
-                text = {
-                    Text(stringResource(R.string.add_link))
-                },
-                expanded = isExpanded,
-                onClick = {
-                    localNavigator.add(AddLinkScreen(createDeeprObject(profileId = currentProfile?.id ?: 1L)))
                 },
             )
         },
