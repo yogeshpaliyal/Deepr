@@ -73,6 +73,7 @@ def find(text=None, desc=None, contains=False):
 
 
 def tap(text=None, desc=None, contains=False, wait=2.0, required=False):
+    dismiss_popups()
     for _ in range(4):
         pos = find(text, desc, contains)
         if pos:
@@ -88,6 +89,7 @@ def tap(text=None, desc=None, contains=False, wait=2.0, required=False):
 
 
 def shot(name):
+    dismiss_popups()
     demo_mode()
     time.sleep(1.5)
     dump(name)
@@ -97,9 +99,17 @@ def shot(name):
 
 
 def dismiss_popups():
-    for label in ("Allow", "OK", "Got it", "Not now", "Later", "Skip", "Dismiss"):
-        if find(text=label):
-            tap(text=label, wait=1)
+    root = dump()
+    if root is None:
+        return
+    labels = ("Wait", "Allow", "OK", "Got it", "Not now", "Later", "Skip", "Dismiss")
+    for node in root.iter("node"):
+        if node.get("text", "") in labels:
+            x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds", "")))
+            sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
+            print(f"dismissed popup: {node.get('text')}")
+            time.sleep(1)
+            return
 
 
 def launch():
@@ -120,6 +130,8 @@ def demo_mode():
 
 
 def main():
+    # Hide "isn't responding" dialogs from the emulator's launcher.
+    sh("settings put global hide_error_dialogs 1")
     for k in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
         sh(f"settings put global {k} 0")
     sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
