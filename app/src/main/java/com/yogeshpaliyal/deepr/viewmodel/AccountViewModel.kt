@@ -338,18 +338,10 @@ class AccountViewModel(
         }
     }
 
-    fun fetchMetaData(
-        link: String,
-        onLinkMetaDataFound: (LinkInfo?) -> Unit,
-    ) {
-        viewModelScope.launch(Dispatchers.IO) {
-            networkRepository.getLinkInfo(link).getOrNull().let {
-                withContext(Dispatchers.Main) {
-                    onLinkMetaDataFound(it)
-                }
-            }
+    suspend fun getLinkInfo(link: String): LinkInfo? =
+        withContext(Dispatchers.IO) {
+            networkRepository.getLinkInfo(link).getOrNull()
         }
-    }
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val accounts: StateFlow<List<GetLinksAndTags>?> =
