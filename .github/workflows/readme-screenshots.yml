@@ -1,0 +1,77 @@
+name: README Screenshots
+
+# Boots an emulator, runs the debug build and captures fresh screenshots of
+# the main screens. Run it from Actions on a branch: the PNGs are uploaded as
+# an artifact and committed to docs/screenshots on that branch (never on master).
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Disable Firebase
+        run: bash ./scripts/enableDisableFirebase.sh false
+
+      - name: Build debug APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleGithubDebug --stacktrace
+          git checkout -- app/build.gradle.kts
+
+      - name: Enable KVM group perms
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Capture screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-boot-timeout: 900
+          script: |
+            adb install -r app/build/outputs/apk/github/debug/app-github-debug.apk
+            python3 scripts/readme-screenshots/capture.py docs/screenshots
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: readme-screenshots
+          path: docs/screenshots/*.png
+          retention-days: 7
+
+      - name: Commit screenshots
+        if: github.ref_name != github.event.repository.default_branch
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf docs/screenshots/.debug
+          git add docs/screenshots
+          if git diff --cached --quiet; then
+            echo "Screenshots unchanged"
+            exit 0
+          fi
+          git commit -m "Update README screenshots"
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
