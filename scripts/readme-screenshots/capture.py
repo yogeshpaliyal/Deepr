@@ -25,7 +25,7 @@ LINKS = [
     ("https://en.wikipedia.org/wiki/Deep_linking", "Deep linking"),
     ("https://kotlinlang.org/docs/coroutines-overview.html", "Kotlin coroutines"),
     ("https://f-droid.org/packages/com.yogeshpaliyal.deepr/", "Deepr on F-Droid"),
-    ("https://www.youtube.com/watch?v=jfKfPfyJRdk", "lofi hip hop radio"),
+    ("https://github.com/material-components/material-components-android", "Material Components"),
 ]
 
 
@@ -146,34 +146,32 @@ def main():
     # Mark a couple of links as favourites.
     tap(desc="Add to favourites", wait=1)
     tap(desc="Add to favourites", wait=1)
-    shot("01-home")
+
+    # Grid with link previews.
+    if tap(desc="Layout") and tap(text="Grid"):
+        shot("grid")
+
+    # Settings, then turn previews off for the list screenshots.
+    if tap(text="Settings"):
+        shot("settings")
+        tap(text="Show link previews")
+    launch()
+    if tap(desc="Layout"):
+        tap(text="List")
+    launch()
+    shot("home")
 
     if tap(desc="Add link"):
-        shot("02-add-menu")
+        shot("add-menu")
         if tap(text="Enter link"):
-            pos = find(text="Link", contains=True)
-            shot("03-add-link")
-            sh("input keyevent KEYCODE_BACK")
-            time.sleep(1)
-        sh("input keyevent KEYCODE_BACK")
-        time.sleep(1)
-    launch()
-
-    if tap(desc="Layout"):
-        if tap(text="Grid"):
-            shot("04-grid")
-            tap(desc="Layout") and tap(text="List")
-    launch()
-
-    if tap(text="Settings") or tap(desc="Settings"):
-        shot("05-settings")
+            shot("add-link")
     launch()
 
     sh("cmd uimode night yes")
     time.sleep(2)
     launch()
     time.sleep(3)
-    shot("06-home-dark")
+    shot("home-dark")
     sh("cmd uimode night no")
 
 
