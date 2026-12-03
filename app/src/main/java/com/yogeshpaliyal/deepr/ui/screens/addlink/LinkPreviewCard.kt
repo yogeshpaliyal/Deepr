@@ -167,6 +167,14 @@ fun LinkPreviewCard(
                     )
                 }
             }
+            if (!hasImage) {
+                IconButton(onClick = onEditImage) {
+                    Icon(
+                        imageVector = TablerIcons.Photo,
+                        contentDescription = stringResource(R.string.edit_thumbnail_url),
+                    )
+                }
+            }
             if (canFetch) {
                 IconButton(
                     onClick = onRefetch,

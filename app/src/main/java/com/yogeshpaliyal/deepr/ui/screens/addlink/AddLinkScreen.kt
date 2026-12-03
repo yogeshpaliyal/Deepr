@@ -153,41 +153,41 @@ fun AddLinkScreen(
         }
     }
 
-    val save: (Boolean) -> Unit = { openAfterSave ->
+    var isSaving by remember { mutableStateOf(false) }
+
+    val save: (Boolean) -> Unit = save@{ openAfterSave ->
+        if (isSaving) return@save
         if (!state.isLinkValid) {
             state.linkProblem = LinkProblem.Invalid
-        } else {
-            scope.launch {
-                val normalizedLink = state.normalizedLink
-                if ((state.isCreate || state.isLinkChanged) && viewModel.isLinkDuplicate(normalizedLink)) {
+            return@save
+        }
+        // Save exactly what was on screen when Save was tapped, even if the duplicate check
+        // below takes a moment.
+        val normalizedLink = state.normalizedLink
+        val checkDuplicate = state.isCreate || state.isLinkChanged
+        val name = state.name
+        val notes = state.notes
+        val thumbnail = state.thumbnail
+        val profileId = state.profileId
+        val tags = state.selectedTags.toList()
+        val removedTagIds = state.removedTagIds
+        isSaving = true
+        scope.launch {
+            try {
+                if (checkDuplicate && viewModel.isLinkDuplicate(normalizedLink)) {
                     state.linkProblem = LinkProblem.Duplicate
                     return@launch
                 }
-                val tags = state.selectedTags.toList()
                 if (state.isCreate) {
-                    viewModel.insertAccount(
-                        normalizedLink,
-                        state.name,
-                        openAfterSave,
-                        tags,
-                        state.notes,
-                        state.thumbnail,
-                        state.profileId,
-                    )
+                    viewModel.insertAccount(normalizedLink, name, openAfterSave, tags, notes, thumbnail, profileId)
                 } else {
-                    state.removedTagIds.forEach { viewModel.removeTagFromLink(selectedLink.id, it) }
-                    viewModel.updateDeeplink(
-                        selectedLink.id,
-                        normalizedLink,
-                        state.name,
-                        tags,
-                        state.notes,
-                        state.thumbnail,
-                        state.profileId,
-                    )
+                    removedTagIds.forEach { viewModel.removeTagFromLink(selectedLink.id, it) }
+                    viewModel.updateDeeplink(selectedLink.id, normalizedLink, name, tags, notes, thumbnail, profileId)
                 }
                 if (openAfterSave) openDeeplink(context, normalizedLink)
                 navigator.removeLast()
+            } finally {
+                isSaving = false
             }
         }
     }
@@ -240,7 +240,7 @@ fun AddLinkScreen(
         bottomBar = {
             AddLinkActionBar(
                 isCreate = state.isCreate,
-                canSave = state.canSave,
+                canSave = state.canSave && !isSaving,
                 onTryIt = {
                     if (!openDeeplink(context, state.link)) state.linkProblem = LinkProblem.Invalid
                 },
