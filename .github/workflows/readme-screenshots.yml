@@ -1,0 +1,66 @@
+name: README Screenshots
+
+# Boots an emulator, runs the debug build and saves fresh screenshots of the
+# main screens to docs/screenshots on the branch it ran on.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ 'claude/**' ]
+    paths:
+      - '.github/workflows/readme-screenshots.yml'
+      - 'scripts/readme-screenshots/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Disable Firebase
+        run: bash ./scripts/enableDisableFirebase.sh false
+
+      - name: Build debug APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleGithubDebug --stacktrace
+          git checkout -- app/build.gradle.kts
+
+      - name: Enable KVM group perms
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Capture screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-boot-timeout: 900
+          script: |
+            adb install -r app/build/outputs/apk/github/debug/app-github-debug.apk
+            python3 scripts/readme-screenshots/capture.py docs/screenshots
+
+      - name: Commit screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          git commit -m "Update README screenshots" || exit 0
+          git push origin HEAD:${{ github.ref_name }}

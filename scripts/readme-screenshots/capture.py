@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Captures README screenshots of Deepr on a running emulator.
+
+Run by .github/workflows/readme-screenshots.yml after the debug APK is
+installed. Seeds a few links through the silent-save share target, then
+walks through the main screens and saves PNGs to the output folder.
+"""
+import os
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+PKG = os.environ.get("DEEPR_PACKAGE", "com.yogeshpaliyal.deepr.debug")
+OUT = sys.argv[1] if len(sys.argv) > 1 else "docs/screenshots"
+DEBUG = os.path.join(OUT, ".debug")
+os.makedirs(OUT, exist_ok=True)
+os.makedirs(DEBUG, exist_ok=True)
+
+LINKS = [
+    ("https://github.com/yogeshpaliyal/Deepr", "Deepr on GitHub"),
+    ("https://m3.material.io/blog/building-with-m3-expressive", "Building with M3 Expressive"),
+    ("https://developer.android.com/develop/ui/compose", "Jetpack Compose"),
+    ("https://en.wikipedia.org/wiki/Deep_linking", "Deep linking"),
+    ("https://kotlinlang.org/docs/coroutines-overview.html", "Kotlin coroutines"),
+    ("https://f-droid.org/packages/com.yogeshpaliyal.deepr/", "Deepr on F-Droid"),
+    ("https://www.youtube.com/watch?v=jfKfPfyJRdk", "lofi hip hop radio"),
+    ("https://news.ycombinator.com", "Hacker News"),
+]
+
+
+def adb(*args, check=False):
+    r = subprocess.run(["adb", *args], capture_output=True, text=True)
+    if check and r.returncode != 0:
+        raise RuntimeError(r.stderr)
+    return r.stdout
+
+
+def sh(cmd):
+    return adb("shell", cmd)
+
+
+def dump(name=None):
+    for _ in range(5):
+        sh("uiautomator dump /sdcard/ui.xml")
+        xml = sh("cat /sdcard/ui.xml")
+        if "<hierarchy" in xml:
+            if name:
+                with open(os.path.join(DEBUG, f"{name}.xml"), "w") as f:
+                    f.write(xml)
+            return ET.fromstring(xml[xml.index("<?xml") if "<?xml" in xml else xml.index("<hierarchy"):])
+        time.sleep(1)
+    return None
+
+
+def find(text=None, desc=None, contains=False):
+    root = dump()
+    if root is None:
+        return None
+    for node in root.iter("node"):
+        t, d = node.get("text", ""), node.get("content-desc", "")
+        ok = False
+        if text is not None:
+            ok = (text.lower() in t.lower()) if contains else t == text
+        if not ok and desc is not None:
+            ok = (desc.lower() in d.lower()) if contains else d == desc
+        if ok:
+            m = re.findall(r"\d+", node.get("bounds", ""))
+            if len(m) == 4:
+                x1, y1, x2, y2 = map(int, m)
+                return ((x1 + x2) // 2, (y1 + y2) // 2)
+    return None
+
+
+def tap(text=None, desc=None, contains=False, wait=2.0, required=False):
+    for _ in range(4):
+        pos = find(text, desc, contains)
+        if pos:
+            sh(f"input tap {pos[0]} {pos[1]}")
+            time.sleep(wait)
+            print(f"tapped {text or desc} at {pos}")
+            return True
+        time.sleep(1)
+    print(f"!! not found: text={text} desc={desc}")
+    if required:
+        raise RuntimeError(f"not found: {text or desc}")
+    return False
+
+
+def shot(name):
+    time.sleep(1.5)
+    dump(name)
+    with open(os.path.join(OUT, f"{name}.png"), "wb") as f:
+        f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
+    print(f"saved {name}.png")
+
+
+def dismiss_popups():
+    for label in ("Allow", "OK", "Got it", "Not now", "Later", "Skip", "Dismiss"):
+        if find(text=label):
+            tap(text=label, wait=1)
+
+
+def launch():
+    sh(f"am force-stop {PKG}")
+    sh(f"am start -n {PKG}/com.yogeshpaliyal.deepr.MainActivity")
+    time.sleep(6)
+    dismiss_popups()
+
+
+def demo_mode():
+    sh("settings put global sysui_demo_allowed 1")
+    b = "am broadcast -a com.android.systemui.demo -e command"
+    sh(f"{b} enter")
+    sh(f"{b} clock -e hhmm 1200")
+    sh(f"{b} battery -e level 100 -e plugged false")
+    sh(f"{b} network -e wifi show -e level 4 -e mobile show -e datatype none -e level 4")
+    sh(f"{b} notifications -e visible false")
+
+
+def main():
+    for k in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
+        sh(f"settings put global {k} 0")
+    sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
+    sh("cmd uimode night no")
+    demo_mode()
+
+    # First launch so the app sets up its database and default profile.
+    launch()
+    sh(f"am force-stop {PKG}")
+
+    for url, title in LINKS:
+        sh(
+            "am start -a android.intent.action.SEND -t text/plain "
+            f"--es android.intent.extra.TEXT '{url}' --es android.intent.extra.TITLE '{title}' "
+            f"-n {PKG}/com.yogeshpaliyal.deepr.SilentSaveActivity"
+        )
+        time.sleep(4)
+
+    launch()
+    time.sleep(4)
+    shot("01-home")
+
+    if tap(desc="Add link"):
+        shot("02-add-menu")
+        if tap(text="Enter link"):
+            pos = find(text="Link", contains=True)
+            shot("03-add-link")
+            sh("input keyevent KEYCODE_BACK")
+            time.sleep(1)
+        sh("input keyevent KEYCODE_BACK")
+        time.sleep(1)
+    launch()
+
+    if tap(desc="Layout"):
+        if tap(text="Grid"):
+            shot("04-grid")
+            tap(desc="Layout") and tap(text="List")
+    launch()
+
+    if tap(text="Settings") or tap(desc="Settings"):
+        shot("05-settings")
+    launch()
+
+    sh("cmd uimode night yes")
+    time.sleep(2)
+    launch()
+    time.sleep(3)
+    shot("06-home-dark")
+    sh("cmd uimode night no")
+
+
+if __name__ == "__main__":
+    main()
