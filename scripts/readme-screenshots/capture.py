@@ -22,7 +22,7 @@ os.makedirs(DEBUG, exist_ok=True)
 
 LINKS = [
     ("https://github.com/yogeshpaliyal/Deepr", "Deepr on GitHub"),
-    ("https://m3.material.io/blog/building-with-m3-expressive", "Building with M3 Expressive"),
+    ("https://m3.material.io/", "Material Design 3"),
     ("https://developer.android.com/develop/ui/compose", "Jetpack Compose"),
     ("https://en.wikipedia.org/wiki/Deep_linking", "Deep linking"),
     ("https://kotlinlang.org/docs/coroutines-overview.html", "Kotlin coroutines"),
