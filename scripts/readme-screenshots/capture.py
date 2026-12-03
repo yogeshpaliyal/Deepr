@@ -26,7 +26,7 @@ LINKS = [
     ("https://developer.android.com/develop/ui/compose", "Jetpack Compose"),
     ("https://en.wikipedia.org/wiki/Deep_linking", "Deep linking"),
     ("https://kotlinlang.org/docs/coroutines-overview.html", "Kotlin coroutines"),
-    ("https://f-droid.org/packages/com.yogeshpaliyal.deepr/", "Deepr on F-Droid"),
+    ("https://github.com/yogeshpaliyal/Deepr/releases", "Deepr releases"),
     ("https://github.com/material-components/material-components-android", "Material Components"),
 ]
 
@@ -149,8 +149,8 @@ def main():
     # First launch so the app sets up its database and default profile.
     launch()
     # Turn on link previews so the list shows each page's image.
-    if tap(text="Settings"):
-        tap(text="Show link previews")
+    tap(text="Settings", required=True)
+    tap(text="Show link previews", required=True)
     sh(f"am force-stop {PKG}")
 
     for url, title in LINKS:

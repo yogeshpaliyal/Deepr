@@ -5,6 +5,9 @@ name: README Screenshots
 # an artifact and committed to docs/screenshots on that branch (never on master).
 on:
   workflow_dispatch:
+  push:
+    branches: [ 'claude/project-thread-2gwke3' ]
+    paths: [ 'scripts/readme-screenshots/**' ]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -69,5 +72,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -rf docs/screenshots/.debug
           git add docs/screenshots
-          git commit -m "Update README screenshots" || exit 0
+          if git diff --cached --quiet; then
+            echo "Screenshots unchanged"
+            exit 0
+          fi
+          git commit -m "Update README screenshots"
           git push origin "HEAD:refs/heads/$TARGET_BRANCH"
