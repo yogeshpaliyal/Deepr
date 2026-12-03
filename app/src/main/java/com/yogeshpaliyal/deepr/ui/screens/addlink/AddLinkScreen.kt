@@ -161,23 +161,24 @@ fun AddLinkScreen(
             state.linkProblem = LinkProblem.Invalid
             return@save
         }
-        // Save exactly what was on screen when Save was tapped, even if the duplicate check
-        // below takes a moment.
         val normalizedLink = state.normalizedLink
         val checkDuplicate = state.isCreate || state.isLinkChanged
-        val name = state.name
-        val notes = state.notes
-        val thumbnail = state.thumbnail
-        val profileId = state.profileId
-        val tags = state.selectedTags.toList()
-        val removedTagIds = state.removedTagIds
         isSaving = true
         scope.launch {
             try {
                 if (checkDuplicate && viewModel.isLinkDuplicate(normalizedLink)) {
-                    state.linkProblem = LinkProblem.Duplicate
+                    if (state.normalizedLink == normalizedLink) state.linkProblem = LinkProblem.Duplicate
                     return@launch
                 }
+                // The link changed while it was being checked: stay here so the new one gets checked.
+                if (state.normalizedLink != normalizedLink) return@launch
+                // Nothing suspends from here until the screen closes, so these match what's on screen.
+                val name = state.name
+                val notes = state.notes
+                val thumbnail = state.thumbnail
+                val profileId = state.profileId
+                val tags = state.selectedTags.toList()
+                val removedTagIds = state.removedTagIds
                 if (state.isCreate) {
                     viewModel.insertAccount(normalizedLink, name, openAfterSave, tags, notes, thumbnail, profileId)
                 } else {
