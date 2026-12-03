@@ -21,7 +21,7 @@
 <a href="https://github.com/yogeshpaliyal/Deepr/issues">Issues</a>
 </p>
 
-![Deepr](./fastlane/metadata/android/en-US/images/featureGraphic.png)
+![Deepr](./docs/banner.png)
 
 ---
 
@@ -30,12 +30,12 @@
 Deepr is a native Android app for storing, organizing and testing links. Save any URL or app deep link, tag it, find it again with search and sort, and open it in one tap. It is built with Jetpack Compose and Material 3 Expressive and has no tracking in the open source builds.
 
 <p align="center">
-  <img width="15%" src="./fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Screenshot 1" />
-  <img width="15%" src="./fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="Screenshot 2" />
-  <img width="15%" src="./fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="Screenshot 3" />
-  <img width="15%" src="./fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" alt="Screenshot 4" />
-  <img width="15%" src="./fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" alt="Screenshot 5" />
-  <img width="15%" src="./fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" alt="Screenshot 6" />
+  <img width="15%" src="./docs/screenshots/home.png" alt="Home" />
+  <img width="15%" src="./docs/screenshots/grid.png" alt="Grid with link previews" />
+  <img width="15%" src="./docs/screenshots/add-menu.png" alt="Add link menu" />
+  <img width="15%" src="./docs/screenshots/add-link.png" alt="New link" />
+  <img width="15%" src="./docs/screenshots/settings.png" alt="Settings" />
+  <img width="15%" src="./docs/screenshots/home-dark.png" alt="Dark theme" />
 </p>
 
 ## Quick start

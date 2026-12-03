@@ -1,14 +1,10 @@
 name: README Screenshots
 
-# Boots an emulator, runs the debug build and saves fresh screenshots of the
-# main screens to docs/screenshots on the branch it ran on.
+# Boots an emulator, runs the debug build and captures fresh screenshots of
+# the main screens. Run it from Actions on a branch: the PNGs are uploaded as
+# an artifact and committed to docs/screenshots on that branch (never on master).
 on:
   workflow_dispatch:
-  push:
-    branches: [ 'claude/**' ]
-    paths:
-      - '.github/workflows/readme-screenshots.yml'
-      - 'scripts/readme-screenshots/**'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -57,10 +53,19 @@ jobs:
             adb install -r app/build/outputs/apk/github/debug/app-github-debug.apk
             python3 scripts/readme-screenshots/capture.py docs/screenshots
 
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: readme-screenshots
+          path: docs/screenshots/*.png
+          retention-days: 7
+
       - name: Commit screenshots
+        if: github.ref_name != github.event.repository.default_branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf docs/screenshots/.debug
           git add docs/screenshots
           git commit -m "Update README screenshots" || exit 0
           git push origin HEAD:${{ github.ref_name }}
