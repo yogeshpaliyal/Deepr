@@ -47,6 +47,10 @@ class DeeprIntegratedTest {
             .onNodeWithContentDescription(getString(R.string.add_link))
             .performClick()
 
+        // The add button opens a menu; choose to type the link in.
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithText(getString(R.string.enter_link)).performClick()
+
         // Wait for the screen to appear
         composeTestRule.waitForIdle()
 
@@ -237,6 +241,10 @@ class DeeprIntegratedTest {
             .onNodeWithContentDescription(getString(R.string.add_link))
             .performClick()
 
+        // The add button opens a menu; choose to type the link in.
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithText(getString(R.string.enter_link)).performClick()
+
         composeTestRule.waitForIdle()
 
         // Enter deeplink using placeholder text
@@ -268,6 +276,10 @@ class DeeprIntegratedTest {
         composeTestRule
             .onNodeWithContentDescription(getString(R.string.add_link))
             .performClick()
+
+        // The add button opens a menu; choose to type the link in.
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithText(getString(R.string.enter_link)).performClick()
 
         composeTestRule.waitForIdle()
 
