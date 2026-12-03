@@ -15,6 +15,8 @@ import xml.etree.ElementTree as ET
 PKG = os.environ.get("DEEPR_PACKAGE", "com.yogeshpaliyal.deepr.debug")
 OUT = sys.argv[1] if len(sys.argv) > 1 else "docs/screenshots"
 DEBUG = os.path.join(OUT, ".debug")
+EXPECTED = {"grid", "settings", "home", "add-menu", "add-link", "home-dark"}
+CAPTURED = set()
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(DEBUG, exist_ok=True)
 
@@ -42,6 +44,8 @@ def sh(cmd):
 
 def dump(name=None):
     for _ in range(5):
+        # Remove the old dump so a failed dump can't return the previous screen.
+        sh("rm -f /sdcard/ui.xml")
         sh("uiautomator dump /sdcard/ui.xml")
         xml = sh("cat /sdcard/ui.xml")
         if "<hierarchy" in xml:
@@ -93,8 +97,12 @@ def shot(name):
     demo_mode()
     time.sleep(1.5)
     dump(name)
+    r = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True)
+    if r.returncode != 0 or not r.stdout.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise RuntimeError(f"screencap failed for {name}: {r.stderr.decode(errors='replace')}")
     with open(os.path.join(OUT, f"{name}.png"), "wb") as f:
-        f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
+        f.write(r.stdout)
+    CAPTURED.add(name)
     print(f"saved {name}.png")
 
 
@@ -153,6 +161,15 @@ def main():
         )
         time.sleep(4)
 
+    # Open the app without stopping it, and wait until every sample link is saved.
+    sh(f"am start -n {PKG}/com.yogeshpaliyal.deepr.MainActivity")
+    expected = f"All ({len(LINKS)})"
+    deadline = time.time() + 90
+    while not find(text=expected):
+        if time.time() > deadline:
+            raise RuntimeError(f"sample links not saved: '{expected}' never appeared")
+        time.sleep(3)
+
     launch()
     time.sleep(4)
     # Mark a couple of links as favourites.
@@ -160,23 +177,24 @@ def main():
     tap(desc="Add to favourites", wait=1)
 
     # Grid with link previews.
-    if tap(desc="Layout") and tap(text="Grid"):
-        shot("grid")
+    tap(desc="Layout", required=True)
+    tap(text="Grid", required=True)
+    shot("grid")
 
     # Settings, then turn previews off for the list screenshots.
-    if tap(text="Settings"):
-        shot("settings")
-        tap(text="Show link previews")
+    tap(text="Settings", required=True)
+    shot("settings")
+    tap(text="Show link previews", required=True)
     launch()
-    if tap(desc="Layout"):
-        tap(text="List")
+    tap(desc="Layout", required=True)
+    tap(text="List", required=True)
     launch()
     shot("home")
 
-    if tap(desc="Add link"):
-        shot("add-menu")
-        if tap(text="Enter link"):
-            shot("add-link")
+    tap(desc="Add link", required=True)
+    shot("add-menu")
+    tap(text="Enter link", required=True)
+    shot("add-link")
     launch()
 
     sh("cmd uimode night yes")
@@ -185,6 +203,10 @@ def main():
     time.sleep(3)
     shot("home-dark")
     sh("cmd uimode night no")
+
+    missing = EXPECTED - CAPTURED
+    if missing:
+        raise RuntimeError(f"screenshots not captured: {sorted(missing)}")
 
 
 if __name__ == "__main__":

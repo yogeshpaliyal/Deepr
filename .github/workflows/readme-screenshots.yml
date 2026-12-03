@@ -62,10 +62,12 @@ jobs:
 
       - name: Commit screenshots
         if: github.ref_name != github.event.repository.default_branch
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -rf docs/screenshots/.debug
           git add docs/screenshots
           git commit -m "Update README screenshots" || exit 0
-          git push origin HEAD:${{ github.ref_name }}
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
