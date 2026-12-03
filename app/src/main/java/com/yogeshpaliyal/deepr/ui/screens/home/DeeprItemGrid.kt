@@ -16,6 +16,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,8 +43,9 @@ fun DeeprItemGrid(
     isThumbnailEnable: Boolean = true,
     showOpenCounter: Boolean = true,
 ) {
-    DeeprItemSwipable(account, onItemClick, modifier) {
+    DeeprItemSwipable(account, onItemClick, modifier, MaterialTheme.shapes.large) {
         Card(
+            shape = MaterialTheme.shapes.large,
             colors =
                 CardDefaults.cardColors(
                     containerColor = getDeeprItemBackgroundColor(account.isFavourite),
@@ -87,7 +89,7 @@ fun DeeprItemGrid(
                             text = account.name,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.titleSmallEmphasized,
                             color = getDeeprItemTextColor(account.isFavourite),
                         )
                         Spacer(modifier = Modifier.height(4.dp))
@@ -109,9 +111,12 @@ fun DeeprItemGrid(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         OpenCountAndTags(account, Modifier.weight(1f), showOpenCounter)
-                        IconButton(onClick = {
-                            onItemClick(MenuItem.MoreOptionsBottomSheet(account))
-                        }) {
+                        IconButton(
+                            onClick = {
+                                onItemClick(MenuItem.MoreOptionsBottomSheet(account))
+                            },
+                            shapes = IconButtonDefaults.shapes(),
+                        ) {
                             Icon(
                                 imageVector = TablerIcons.DotsVertical,
                                 contentDescription = stringResource(R.string.more_options),

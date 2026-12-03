@@ -52,6 +52,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -509,7 +510,7 @@ fun HomeScreen(
                             viewModel.setTagFilter(null)
                         }, label = {
                             Text(stringResource(R.string.all) + " (${totalLinks ?: 0})")
-                        }, modifier = Modifier.animateItem(), shape = CircleShape)
+                        }, modifier = Modifier.animateItem(), shape = CircleShape, colors = homeFilterChipColors())
                     }
                     item {
                         FilterChip(selectedTag.isEmpty() && favouriteFilter == 1, {
@@ -517,7 +518,7 @@ fun HomeScreen(
                             viewModel.setTagFilter(null)
                         }, label = {
                             Text(stringResource(R.string.favourites) + " (${favouriteLinks ?: 0})")
-                        }, modifier = Modifier.animateItem(), shape = CircleShape)
+                        }, modifier = Modifier.animateItem(), shape = CircleShape, colors = homeFilterChipColors())
                     }
 
                     items(finalTagsInfo ?: listOf()) {
@@ -531,6 +532,7 @@ fun HomeScreen(
                                 onClick = {},
                                 label = { Text(chipLabel) },
                                 shape = chipShape,
+                                colors = homeFilterChipColors(),
                                 modifier = Modifier.clearAndSetSemantics {},
                             )
                             Box(
@@ -1068,6 +1070,15 @@ fun Content(
         }
     }
 }
+
+/** Selected filter chips are filled with the primary colour so the active filter stands out. */
+@Composable
+private fun homeFilterChipColors() =
+    FilterChipDefaults.filterChipColors(
+        selectedContainerColor = MaterialTheme.colorScheme.primary,
+        selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+        selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary,
+    )
 
 @Composable
 private fun SheetActionButton(
