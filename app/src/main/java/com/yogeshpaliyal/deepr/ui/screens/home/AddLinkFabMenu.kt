@@ -43,7 +43,7 @@ fun AddLinkFabMenu(
     var expanded by rememberSaveable { mutableStateOf(false) }
     // Checked when the menu opens. hasPrimaryClip() doesn't read the clipboard, so it doesn't
     // trigger the system "pasted from your clipboard" notice; the text is read only on tap.
-    var clipboardHasContent by remember { mutableStateOf(false) }
+    var clipboardHasContent by rememberSaveable { mutableStateOf(false) }
 
     val qrScanner =
         rememberLauncherForActivityResult(QRScanner()) { result ->
