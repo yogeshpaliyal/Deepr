@@ -399,4 +399,16 @@
         <item quantity="one">Used by %d link</item>
         <item quantity="other">Used by %d links</item>
     </plurals>
+    <string name="clear_input">Clear</string>
+    <string name="link_already_saved">You\'ve already saved this link</string>
+    <string name="untitled_link">No title yet</string>
+    <string name="fetching_metadata">Getting title and image…</string>
+    <string name="image_options">Image options</string>
+    <string name="details">Details</string>
+    <string name="organize">Organize</string>
+    <string name="open_link">Open link</string>
+    <string name="discard_changes_title">Discard changes?</string>
+    <string name="discard_changes_message">Your changes to this link haven\'t been saved.</string>
+    <string name="discard">Discard</string>
+    <string name="keep_editing">Keep editing</string>
 </resources>
