@@ -29,6 +29,7 @@ interface PreferenceRepository {
     val getTapAction: Flow<LinkAction>
     val getLongPressAction: Flow<LinkAction>
     val getDismissedUpdateVersion: Flow<String>
+    val getAutoUpdateCheckEnabled: Flow<Boolean>
 
     suspend fun setSortingOrder(order: @SortType String)
 
@@ -77,4 +78,6 @@ interface PreferenceRepository {
     suspend fun setLongPressAction(action: LinkAction)
 
     suspend fun setDismissedUpdateVersion(versionKey: String)
+
+    suspend fun setAutoUpdateCheckEnabled(enabled: Boolean)
 }

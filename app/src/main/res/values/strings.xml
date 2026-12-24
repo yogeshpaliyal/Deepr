@@ -311,6 +311,8 @@
     <string name="unlock">Unlock</string>
     <string name="check_for_updates">Check for updates</string>
     <string name="check_for_updates_description">See if a newer version is out</string>
+    <string name="auto_update_check">Check for updates automatically</string>
+    <string name="auto_update_check_description">Look for a new version when the app opens and show a banner on the home screen</string>
     <string name="update_available">Update available</string>
     <string name="update_available_version">Version %s is available.</string>
     <string name="update_available_generic">A new version of Deepr is available.</string>
