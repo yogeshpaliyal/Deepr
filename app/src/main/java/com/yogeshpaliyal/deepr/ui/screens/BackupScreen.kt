@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.yogeshpaliyal.deepr.R
+import com.yogeshpaliyal.deepr.backup.csvMimeType
 import com.yogeshpaliyal.deepr.ui.LocalNavigator
 import com.yogeshpaliyal.deepr.ui.Screen
 import com.yogeshpaliyal.deepr.ui.components.DeeprSwitch
@@ -68,10 +69,11 @@ fun BackupScreenContent(
     val backStack = LocalNavigator.current
     val context = LocalContext.current
 
-    // Launcher for picking CSV export location
+    // Launcher for picking CSV export location. Uses the device's own CSV type so an
+    // existing export can be picked and overwritten.
     val csvExportLauncher =
         rememberLauncherForActivityResult(
-            contract = ActivityResultContracts.CreateDocument("text/csv"),
+            contract = ActivityResultContracts.CreateDocument(csvMimeType()),
         ) { uri ->
             uri?.let {
                 viewModel.exportCsvData(it)
