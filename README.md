@@ -1,14 +1,14 @@
 # Deepr stats
 
-Updated 2026-12-29T03:22:41+00:00 by the `Stats snapshot` workflow on [yogeshpaliyal/Deepr](https://github.com/yogeshpaliyal/Deepr).
+Updated 2026-12-29T10:53:45+00:00 by the `Stats snapshot` workflow on [yogeshpaliyal/Deepr](https://github.com/yogeshpaliyal/Deepr).
 Collected from GitHub's APIs only; the Deepr app contains no tracking.
 
 | Metric | Value |
 | --- | --- |
-| Total APK downloads (all releases) | 8769 |
+| Total APK downloads (all releases) | 8778 |
 | Stars | 315 (+3 in 7 days) |
 | Forks | 24 |
-| Open issues and PRs | 36 |
+| Open issues and PRs | 31 |
 
 ## Downloads by release
 
@@ -17,7 +17,7 @@ Collected from GitHub's APIs only; the Deepr app contains no tracking.
 | v1.0.27 | 1901 |
 | v1.0.28 | 1034 |
 | v1.0.26 | 664 |
-| v1.0.31 | 590 |
+| v1.0.31 | 594 |
 | v1.0.30 | 572 |
 | v1.0.25 | 402 |
 | v1.0.11 | 357 |
@@ -34,8 +34,8 @@ Collected from GitHub's APIs only; the Deepr app contains no tracking.
 | v1.0.12 | 164 |
 | v1.0.16 | 162 |
 | v1.0.14 | 109 |
+| latest-master | 76 |
 | v1.0.10 | 72 |
-| latest-master | 71 |
 | v1.0.6 | 55 |
 | v1.0.5 | 36 |
 | v1.0.8 | 32 |
