@@ -30,12 +30,13 @@ import com.yogeshpaliyal.deepr.viewmodel.AppUpdateMessage
 import com.yogeshpaliyal.deepr.viewmodel.AppUpdateUiState
 import com.yogeshpaliyal.deepr.viewmodel.AppUpdateViewModel
 import compose.icons.TablerIcons
+import compose.icons.tablericons.Bell
 import compose.icons.tablericons.CloudDownload
 import kotlinx.coroutines.flow.Flow
 import org.koin.androidx.compose.koinViewModel
 
 /**
- * "Check for updates" settings row. Uses the Play In-App Updates API on Play Store builds
+ * "Check for updates" settings row, plus a switch for the automatic check on launch. Uses the Play In-App Updates API on Play Store builds
  * and GitHub releases on the other builds (see AppUpdateManagerFactory per flavor).
  */
 @Composable
@@ -45,6 +46,7 @@ fun AppUpdateSettingsItem(
 ) {
     val activity = LocalContext.current as? Activity
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val autoUpdateCheckEnabled by viewModel.autoUpdateCheckEnabled.collectAsStateWithLifecycle()
 
     AppUpdateMessages(viewModel.messages)
 
@@ -61,6 +63,21 @@ fun AppUpdateSettingsItem(
             },
         onClick = {
             activity?.let { viewModel.checkForUpdate(it) }
+        },
+    )
+
+    SettingsItem(
+        icon = TablerIcons.Bell,
+        title = stringResource(R.string.auto_update_check),
+        description = stringResource(R.string.auto_update_check_description),
+        onClick = {
+            viewModel.setAutoUpdateCheckEnabled(!autoUpdateCheckEnabled)
+        },
+        trailing = {
+            DeeprSwitch(
+                checked = autoUpdateCheckEnabled,
+                onCheckedChange = { viewModel.setAutoUpdateCheckEnabled(it) },
+            )
         },
     )
 

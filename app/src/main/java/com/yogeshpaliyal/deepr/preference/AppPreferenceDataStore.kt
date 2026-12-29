@@ -48,6 +48,7 @@ class AppPreferenceDataStore(
         private val TAP_ACTION = stringPreferencesKey("tap_action")
         private val LONG_PRESS_ACTION = stringPreferencesKey("long_press_action")
         private val DISMISSED_UPDATE_VERSION = stringPreferencesKey("dismissed_update_version")
+        private val AUTO_UPDATE_CHECK_ENABLED = booleanPreferencesKey("auto_update_check_enabled")
     }
 
     override val getSortingOrder: Flow<@SortType String> =
@@ -306,6 +307,17 @@ class AppPreferenceDataStore(
     override suspend fun setDismissedUpdateVersion(versionKey: String) {
         context.appDataStore.edit { prefs ->
             prefs[DISMISSED_UPDATE_VERSION] = versionKey
+        }
+    }
+
+    override val getAutoUpdateCheckEnabled: Flow<Boolean> =
+        context.appDataStore.data.map { preferences ->
+            preferences[AUTO_UPDATE_CHECK_ENABLED] ?: true // Default to enabled
+        }
+
+    override suspend fun setAutoUpdateCheckEnabled(enabled: Boolean) {
+        context.appDataStore.edit { prefs ->
+            prefs[AUTO_UPDATE_CHECK_ENABLED] = enabled
         }
     }
 }

@@ -12,10 +12,13 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 sealed interface AppUpdateUiState {
@@ -50,10 +53,21 @@ class AppUpdateViewModel(
 
     private val _bannerUpdate = MutableStateFlow<AvailableUpdate?>(null)
 
-    /** Update shown in the home screen banner, unless the user dismissed that version. */
-    val bannerUpdate: StateFlow<AvailableUpdate?> = _bannerUpdate.asStateFlow()
+    /**
+     * Update shown in the home screen banner, unless the user dismissed that version or
+     * turned off the automatic update check.
+     */
+    val bannerUpdate: StateFlow<AvailableUpdate?> =
+        combine(_bannerUpdate, preferenceRepository.getAutoUpdateCheckEnabled) { update, enabled ->
+            update.takeIf { enabled }
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     private var bannerCheckStarted = false
     private var updateJob: Job? = null
+
+    /** Whether the app looks for a new version on its own and shows the home screen banner. */
+    val autoUpdateCheckEnabled: StateFlow<Boolean> =
+        preferenceRepository.getAutoUpdateCheckEnabled
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
 
     private val _messages = Channel<AppUpdateMessage>(Channel.BUFFERED)
     val messages = _messages.receiveAsFlow()
@@ -85,6 +99,7 @@ class AppUpdateViewModel(
         if (bannerCheckStarted) return
         bannerCheckStarted = true
         viewModelScope.launch {
+            if (!preferenceRepository.getAutoUpdateCheckEnabled.first()) return@launch
             val result = appUpdateManager.checkForUpdate(activity)
             if (result is UpdateCheckResult.Available) {
                 val dismissed = preferenceRepository.getDismissedUpdateVersion.first()
@@ -92,6 +107,12 @@ class AppUpdateViewModel(
                     _bannerUpdate.value = result.update
                 }
             }
+        }
+    }
+
+    fun setAutoUpdateCheckEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            preferenceRepository.setAutoUpdateCheckEnabled(enabled)
         }
     }
 
