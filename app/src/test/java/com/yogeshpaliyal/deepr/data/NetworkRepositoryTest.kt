@@ -181,4 +181,103 @@ class NetworkRepositoryTest {
                 receivedUserAgent,
             )
         }
+
+    @Test
+    fun getLinkInfo_decodesCharsetFromMetaTag() =
+        runTest {
+            // Page in windows-1251 that only declares its charset in a <meta> tag (#483)
+            val html =
+                """
+                <html><head>
+                <meta http-equiv="Content-Type" content="text/html; charset=windows-1251">
+                <title>Профсоюз Народный Контроль</title>
+                </head><body></body></html>
+                """.trimIndent()
+            val mockEngine =
+                MockEngine {
+                    respond(
+                        content = html.toByteArray(charset("windows-1251")),
+                        status = HttpStatusCode.OK,
+                        headers = headersOf("Content-Type", "text/html"),
+                    )
+                }
+
+            val repository = NetworkRepository(HtmlParser(), HttpClient(mockEngine))
+
+            val result = repository.getLinkInfo("https://example.com")
+
+            assertEquals("Профсоюз Народный Контроль", result.getOrNull()?.title)
+        }
+
+    @Test
+    fun getLinkInfo_decodesCharsetFromContentTypeHeader() =
+        runTest {
+            val html = "<html><head><title>Кириченко Сергій</title></head><body></body></html>"
+            val mockEngine =
+                MockEngine {
+                    respond(
+                        content = html.toByteArray(charset("windows-1251")),
+                        status = HttpStatusCode.OK,
+                        headers = headersOf("Content-Type", "text/html; charset=windows-1251"),
+                    )
+                }
+
+            val repository = NetworkRepository(HtmlParser(), HttpClient(mockEngine))
+
+            val result = repository.getLinkInfo("https://example.com")
+
+            assertEquals("Кириченко Сергій", result.getOrNull()?.title)
+        }
+
+    @Test
+    fun getLinkInfo_keepsUtf8CyrillicTitle() =
+        runTest {
+            val html = "<html><head><title>Ересь жидовствующих — Википедия</title></head></html>"
+            val mockEngine =
+                MockEngine {
+                    respond(
+                        content = html.toByteArray(Charsets.UTF_8),
+                        status = HttpStatusCode.OK,
+                        headers = headersOf("Content-Type", "text/html; charset=UTF-8"),
+                    )
+                }
+
+            val repository = NetworkRepository(HtmlParser(), HttpClient(mockEngine))
+
+            val result = repository.getLinkInfo("https://ru.wikipedia.org/wiki/Test")
+
+            assertEquals("Ересь жидовствующих — Википедия", result.getOrNull()?.title)
+        }
+
+    @Test
+    fun getLinkInfo_retriesWithRegularUserAgentWhenCrawlerIsRefused() =
+        runTest {
+            val userAgents = mutableListOf<String?>()
+            val mockEngine =
+                MockEngine { request ->
+                    val userAgent = request.headers["User-Agent"]
+                    userAgents += userAgent
+                    if (userAgent == "facebookexternalhit/1.1") {
+                        respond(
+                            content = "",
+                            status = HttpStatusCode.Forbidden,
+                            headers = headersOf("Content-Type", "text/html"),
+                        )
+                    } else {
+                        respond(
+                            content = mockHtmlContent,
+                            status = HttpStatusCode.OK,
+                            headers = headersOf("Content-Type", "text/html"),
+                        )
+                    }
+                }
+
+            val repository = NetworkRepository(HtmlParser(), HttpClient(mockEngine))
+
+            val result = repository.getLinkInfo("https://example.com")
+
+            assertTrue(result.isSuccess)
+            assertEquals("Test Title", result.getOrNull()?.title)
+            assertEquals(2, userAgents.size)
+        }
 }

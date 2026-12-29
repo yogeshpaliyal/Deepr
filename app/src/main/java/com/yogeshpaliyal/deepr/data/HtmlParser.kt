@@ -2,6 +2,7 @@ package com.yogeshpaliyal.deepr.data
 
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
+import java.io.ByteArrayInputStream
 
 /**
  * Parser for extracting metadata (title, description, image) from HTML content.
@@ -28,7 +29,28 @@ class HtmlParser {
         url: String? = null,
     ): LinkInfo {
         val doc = if (url != null) Jsoup.parse(html, url) else Jsoup.parse(html)
+        return getLinkInfo(doc)
+    }
 
+    /**
+     * Extracts LinkInfo from raw HTML bytes.
+     * [charset] is the one from the Content-Type header, if any. When it is null the
+     * charset is detected from a byte order mark or the page's <meta charset>, falling
+     * back to UTF-8, so pages served in encodings like windows-1251 keep their titles.
+     */
+    fun getTitleAndImageFromHtml(
+        html: ByteArray,
+        charset: String?,
+        url: String? = null,
+    ): LinkInfo {
+        val doc =
+            ByteArrayInputStream(html).use { input ->
+                Jsoup.parse(input, charset, url.orEmpty())
+            }
+        return getLinkInfo(doc)
+    }
+
+    private fun getLinkInfo(doc: Document): LinkInfo {
         // 1. Try <title> first (often cleaner on Reddit/social)
         val rawDocTitle = doc.title().takeIf { it.isNotBlank() }
         val docTitle = rawDocTitle?.let { cleanTitle(it) }?.takeIf { it.isNotBlank() }
